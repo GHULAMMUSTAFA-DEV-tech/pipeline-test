@@ -22,7 +22,7 @@ pipeline {
             steps{
                 sh ''' docker run -d \
                 --name myjob \
-                -p 8088:80 myjob
+                -p 8088:80 myjob:latest
                 '''
             }
         }
