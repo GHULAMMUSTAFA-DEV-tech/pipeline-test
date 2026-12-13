@@ -9,6 +9,13 @@ pipeline {
           stage('Build'){
             steps{
                 sh 'docker build -t myjob .'
+                sh 'docker rmi myjob || true'
+            }
+        }
+         stage('container stop'){
+            steps{
+                sh 'docker stop myjob || true'
+                sh 'docker rm -f myjob || true'
             }
         }
           stage('container Run'){
