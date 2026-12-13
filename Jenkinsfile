@@ -21,7 +21,7 @@ pipeline {
         }
           stage('alrt '){
             steps{
-                echo success full deploy
+                echo 'success full deploy'
             }
         }
     }
