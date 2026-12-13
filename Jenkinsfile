@@ -9,7 +9,7 @@ pipeline {
           stage('Build'){
             steps{
                 sh 'docker build -t myjob .'
-                sh 'docker rmi myjob || true'
+                
             }
         }
          stage('container stop'){
@@ -22,7 +22,7 @@ pipeline {
             steps{
                 sh ''' docker run -d \
                 --name myjob \
-                -p 8088:80 myjob:latest
+                -p 8081:80 myjob
                 '''
             }
         }
